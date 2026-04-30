@@ -1,0 +1,17 @@
+node_modules
+.next
+out
+.DS_Store
+*.log
+.env*.local
+.vercel
+next-env.d.ts
+
+# Source asset originals (copies live in /public)
+/BoatAfter.JPG
+/BoatBefore.JPG
+/Corevete.jpg
+/LOGO.JPG
+/PPF_Explanation.JPG
+/Worker.JPG
+/ScreenRecording_*.mov

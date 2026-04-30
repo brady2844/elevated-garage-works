@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: "Anton", "Bebas Neue", Impact, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+html,
+body {
+  background: #0a0a0a;
+  color: #f5f5f5;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #9EFF00;
+  color: #0a0a0a;
+}
+
+/* Subtle grain over dark sections */
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.06 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  opacity: 0.5;
+  mix-blend-mode: overlay;
+}
+
+/* Skyline gradient accent stripe */
+.skyline-stripe {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(31, 111, 235, 0.4) 30%,
+    rgba(158, 255, 0, 0.5) 70%,
+    transparent 100%
+  );
+}
+
+/* Card hover tilt + glow */
+.card-tilt {
+  transition: transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 500ms ease, border-color 500ms ease;
+  will-change: transform;
+}
+.card-tilt:hover {
+  transform: translateY(-6px) scale(1.015);
+  border-color: rgba(158, 255, 0, 0.6);
+  box-shadow: 0 30px 60px -25px rgba(158, 255, 0, 0.25),
+    0 0 0 1px rgba(158, 255, 0, 0.4);
+}
+
+/* Section heading underline */
+.heading-underline::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 4px;
+  margin-top: 14px;
+  background: linear-gradient(90deg, #9eff00 0%, #1f6feb 100%);
+  border-radius: 2px;
+}
