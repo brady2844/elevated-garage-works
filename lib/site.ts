@@ -50,7 +50,7 @@ export const services = [
     title: "Ceramic Coating",
     blurb:
       "Multi-year hydrophobic protection powered by Revivify. Self-healing layer that resists swirls, UV, salt, and road grime.",
-    image: "/corvette.jpg",
+    image: "/ceramic.jpg",
     badge: "Revivify Certified",
   },
   {
