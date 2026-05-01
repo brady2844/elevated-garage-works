@@ -73,14 +73,14 @@ export const services = [
     title: "Window Tinting",
     blurb:
       "Heat-rejecting ceramic film. Cooler cabin, UV protection, and a clean factory look — lifetime warranty available.",
-    image: "/corvette.jpg",
+    image: "/window-tint.jpg",
   },
   {
     slug: "vinyl-wraps",
     title: "Vinyl Wraps",
     blurb:
       "Color change, accent wraps, and full custom builds. Premium cast vinyl, dialed installs, no shortcuts.",
-    image: "/corvette.jpg",
+    image: "/vinyl-wrap.jpg",
   },
   {
     slug: "boat-detailing",
