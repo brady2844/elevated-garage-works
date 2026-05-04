@@ -1,9 +1,26 @@
+"use client";
+
 import Link from "next/link";
+import { useEffect, useRef } from "react";
 
 export default function HeroVideo() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v) return;
+    const restart = () => {
+      v.currentTime = 0;
+      v.play().catch(() => {});
+    };
+    v.addEventListener("ended", restart);
+    return () => v.removeEventListener("ended", restart);
+  }, []);
+
   return (
     <section className="relative h-[92vh] min-h-[640px] w-full overflow-hidden">
       <video
+        ref={videoRef}
         autoPlay
         muted
         loop
@@ -11,8 +28,7 @@ export default function HeroVideo() {
         poster="/corvette.jpg"
         className="absolute inset-0 h-full w-full object-cover"
       >
-        <source src="/hero.mov" type="video/quicktime" />
-        <source src="/hero.mp4" type="video/mp4" />
+        <source src="/hero.mov" type="video/mp4" />
       </video>
 
       <div className="absolute inset-0 bg-gradient-to-b from-ink/70 via-ink/40 to-ink" />
